@@ -6,7 +6,7 @@
                 <h5 class="modal-title fw-bold text-primary">Nuevo Producto</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
-            <form action="controllers/ProductoController.php?action=create" method="POST">
+            <form action="controllers/ProductoController.php?action=create" method="POST" enctype="multipart/form-data">
                 <div class="modal-body p-4">
                     <div class="mb-3">
                         <label class="form-label text-muted">Código</label>
@@ -32,6 +32,20 @@
                         <div class="col-md-4 mb-3">
                             <label class="form-label text-muted">Stock Mínimo</label>
                             <input type="number" name="stock_minimo" class="form-control" value="5" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label text-muted">Imagen 1</label>
+                            <input type="file" name="imagen1" class="form-control" accept="image/png, image/jpeg, image/webp">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label text-muted">Imagen 2</label>
+                            <input type="file" name="imagen2" class="form-control" accept="image/png, image/jpeg, image/webp">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label text-muted">Imagen 3</label>
+                            <input type="file" name="imagen3" class="form-control" accept="image/png, image/jpeg, image/webp">
                         </div>
                     </div>
                 </div>

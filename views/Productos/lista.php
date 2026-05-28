@@ -45,6 +45,17 @@ $productos = $dao->getAll();
                     <?php endif; ?>
                 </td>
                 <td>
+                    <?php if($p->imagen1 || $p->imagen2 || $p->imagen3): ?>
+                    <button class="btn btn-sm btn-warning text-dark" 
+                            data-bs-toggle="modal" 
+                            data-bs-target="#modal_imagenes"
+                            data-img1="<?php echo htmlspecialchars($p->imagen1); ?>"
+                            data-img2="<?php echo htmlspecialchars($p->imagen2); ?>"
+                            data-img3="<?php echo htmlspecialchars($p->imagen3); ?>"
+                            title="Ver Imágenes">
+                        <i class="bi bi-images"></i>
+                    </button>
+                    <?php endif; ?>
                     <button class="btn btn-sm btn-success" 
                             data-bs-toggle="modal" 
                             data-bs-target="#modal_add_stock"
@@ -53,6 +64,15 @@ $productos = $dao->getAll();
                             data-stock="<?php echo $p->stock; ?>"
                             title="Añadir Stock">
                         <i class="bi bi-box-arrow-in-down"></i>
+                    </button>
+                    <button class="btn btn-sm btn-warning text-dark" 
+                            data-bs-toggle="modal" 
+                            data-bs-target="#modal_remove_stock"
+                            data-id="<?php echo $p->id; ?>"
+                            data-nombre="<?php echo htmlspecialchars($p->nombre); ?>"
+                            data-stock="<?php echo $p->stock; ?>"
+                            title="Retirar Stock">
+                        <i class="bi bi-box-arrow-up"></i>
                     </button>
                     <button class="btn btn-sm btn-info text-white"
                             data-bs-toggle="modal" 
@@ -64,6 +84,9 @@ $productos = $dao->getAll();
                             data-precio="<?php echo $p->precio; ?>"
                             data-stock="<?php echo $p->stock; ?>"
                             data-stock_minimo="<?php echo $p->stock_minimo; ?>"
+                            data-img1="<?php echo htmlspecialchars($p->imagen1); ?>"
+                            data-img2="<?php echo htmlspecialchars($p->imagen2); ?>"
+                            data-img3="<?php echo htmlspecialchars($p->imagen3); ?>"
                             title="Editar">
                         <i class="bi bi-pencil"></i>
                     </button>
@@ -81,6 +104,8 @@ $productos = $dao->getAll();
 require_once 'modal_crear.php';
 require_once 'modal_editar.php';
 require_once 'modal_stock.php';
+require_once 'modal_remove_stock.php';
+require_once 'modal_imagenes.php';
 ?>
 
 <script>
@@ -113,6 +138,12 @@ require_once 'modal_stock.php';
             Swal.fire('¡Eliminado!', 'El producto fue eliminado.', 'success');
         } else if (res === 'stock_added') {
             Swal.fire('¡Stock Añadido!', 'El inventario ha sido actualizado.', 'success');
+        } else if (res === 'stock_removed') {
+            Swal.fire('¡Stock Retirado!', 'El inventario ha sido actualizado.', 'success');
+        } else if (res === 'low_stock_warning') {
+            Swal.fire('¡Stock Bajo!', 'Stock retirado, pero el producto ha alcanzado el nivel de stock mínimo.', 'warning');
+        } else if (res === 'error_stock') {
+            Swal.fire('Error', 'No hay suficiente stock para retirar esta cantidad.', 'error');
         }
     });
 </script>
